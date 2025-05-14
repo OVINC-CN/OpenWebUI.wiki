@@ -25,9 +25,13 @@ version_num: 9f0c9cd09105
 
 自行处理有风险，请注意备份数据
 
+### Migration 路线图
+
+其中右侧的为二开版本增加的 Migration
+
 <img width="602" alt="image" src="https://github.com/user-attachments/assets/06c77d0c-53c7-4de8-a833-9de85b17613f" />
 
-主要用到的命令有
+### 主要命令
 
 ```bash
 # 让 DB 认为自己是某个版本
@@ -40,3 +44,7 @@ alembic upgrade <version>
 ```
 
 通过对比当前的 DB 版本和 Migration 路线图，确认需要 Migrate 的版本，并使用 `stamp` 命令回到最近的一个已 Migrate 版本，然后使用 `upgrade` 完成相关 DB 变更，最后，使用 `stamp` 命令将 DB 标记为最新版本
+
+### 举个例子
+
+如果你是从官方 0.6.6 版本升级到二开版本的，此时你已经 Migrate 的有 `3781` 和 `9f0c` 这两个版本，缺少了所有的二开版本的 Migration，此时应该 `stamp` 到 `3781`，然后 `upgrade` 到 `1403`，最后再 `stamp` 到 `9f0c`
