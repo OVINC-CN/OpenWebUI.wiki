@@ -24,3 +24,19 @@ version_num: 9f0c9cd09105
 ## 自行处理
 
 自行处理有风险，请注意备份数据
+
+<img width="602" alt="image" src="https://github.com/user-attachments/assets/06c77d0c-53c7-4de8-a833-9de85b17613f" />
+
+主要用到的命令有
+
+```bash
+# 让 DB 认为自己是某个版本
+alembic stamp <version>
+```
+
+```
+# 让 DB 更新到某个版本
+alembic upgrade <version>
+```
+
+通过对比当前的 DB 版本和 Migration 路线图，确认需要 Migrate 的版本，并使用 `stamp` 命令回到最近的一个已 Migrate 版本，然后使用 `upgrade` 完成相关 DB 变更，最后，使用 `stamp` 命令将 DB 标记为最新版本
